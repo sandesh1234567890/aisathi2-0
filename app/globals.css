@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-atkinson);
+  --color-background: #121212;
+  --color-foreground: #E0E0E0;
+  
+  --color-card: #1E1E1E;
+  --color-highlight: #FF9933;
+  --color-secondary: #138808;
+  --color-danger: #D32F2F;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Custom Utilities */
+.text-highlight { color: var(--color-highlight); }
+.bg-card { background-color: var(--color-card); }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+}
+
+/* Scanner Animation */
+@keyframes scan {
+    0% { top: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+.scanner-line {
+    animation: scan 2s infinite linear;
+    box-shadow: 0 0 15px var(--color-highlight);
+}
+
+/* Markdown Styles */
+.prose h3 {
+    @apply text-xl font-bold mt-4 mb-2 text-highlight border-b border-gray-700 pb-2;
+}
+.prose p {
+    @apply mb-4 text-lg text-gray-200;
+}
+.prose ul, .prose ol {
+    @apply mb-4 bg-[#252525] p-6 rounded-xl border border-gray-700 shadow-md;
+}
+.prose li {
+    @apply mb-2 text-lg pl-2 marker:text-highlight marker:font-bold;
+}
+.prose strong {
+    @apply text-white font-bold;
 }
